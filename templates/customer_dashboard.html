@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arim Water</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+<h1>💧 Arim Water</h1>
+
+<div class="customer-card">
+
+<h2>{{ customer[1] }}</h2>
+
+<p>📞 {{ customer[2] }}</p>
+
+<p>📍 {{ customer[3] }}</p>
+
+<p>💰 ₹{{ customer[4] }} / Jar</p>
+
+<hr>
+
+<h3>This Month</h3>
+
+<h1>{{ total_jars }} Jars</h1>
+
+<h2>Bill: ₹{{ bill }}</h2>
+
+<br>
+
+<form action="/add-jar/{{ customer[0] }}" method="POST">
+    <button type="submit">➕ Add Jar</button>
+</form>
+
+<br><br>
+
+<form action="/remove-jar/{{ customer[0] }}" method="POST">
+    <button type="submit">➖ Remove Jar</button>
+</form>
+
+<br><br>
+
+<button>📜 Transaction History</button>
+
+</div>
+
+<br>
+
+<a href="/customers">
+<button>⬅ Back</button>
+</a>
+
+</div>
+<div class="bottom-nav">
+    <a href="/admin-dashboard">🏠 Home</a>
+    <a href="/customers">👥 Customers</a>
+    <a href="#">📊 Reports</a>
+    <a href="#">⚙ Settings</a>
+</div>
+</body>
+</html>
